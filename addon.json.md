@@ -1,0 +1,122 @@
+## General
+
+GoodieBag handles all things related to Addons using these JSON Addon specification files. They are modeled after npm's package.json with a few changes.
+
+## Fields
+
+### name
+
+Required. An internal name, not presented to the user but used to identify your Addon in other Addon's dependencies.
+
+Rules:
+* The name can consist of lowercase letters, numbers, hyphens or underscores.
+* The name can't start with an underscore.
+* The name should be something short, but also reasonably descriptive.
+
+### version
+
+Required. The version number of this Addon. The version number handling is adapted from npm. Thus, `version` must be parseable by [node-semver](https://github.com/isaacs/node-semver).
+
+More on version numbers and ranges at [semver](https://docs.npmjs.com/misc/semver).
+
+### api
+
+Required. Specifies the version or version range of the game's API which this Addon supports. The user may receive a warning, if his game API version is outside the range.
+
+### title
+
+The name of your Addon as it is presented to the user. Will use `name` if not provided.
+
+### icon
+
+Name of an image file or URL of an image file to be used as the Addon's icon. If not specified, the default category icon for the first category of this Addon is used, if defined by the game repository.
+
+### description
+
+A text describing what your Addon is about.
+
+### keywords
+
+An array of keywords which can be used to search for your Addon.
+
+### categories
+
+An array of categories that classify your Addon. These are defined in the game's repository.
+
+### homepage
+
+The URL to the project homepage.
+
+### license
+
+Works like the `license` field of npm's package.json. See [their documentation](https://docs.npmjs.com/files/package.json#license).
+
+### author, contributors
+
+Also see [npm](https://docs.npmjs.com/files/package.json#people-fields-author-contributors).
+
+### files
+
+An array of files and folders that should be included in order to install your Addon.
+
+You can provide a ".addonignore" file in the root of your Addon or in subdirectories, which will keep files from being included, even if they would be picked up by the files array. The `.npmignore` file works just like a `.gitignore`.
+
+Like npm, these files are automatically included:
+
+* `addon.json`
+* `README*`
+* `CHANGELOG*`
+* `LICENSE* / LICENCE*`
+
+And these files are automatically ignored:
+
+* `.git`
+* `CVS`
+* `.svn`
+* `.hg`
+* `*.swp`
+* `.DS_Store`
+* `._*`
+
+### main
+
+The main entrypoint of your Addon. What it is and whether it is required or not depends on the game / repository specification.
+
+### repository
+
+The place where your Addon's code lives and people can possibly contribute to it.
+
+Example:
+
+```
+"repository": {
+  "type": "git",
+  "url": "https://github.com/my/repo.git"
+}
+```
+
+For GitHub, GitHub gist, Bitbucket, or GitLab repositories you can use this shortcut syntax:
+
+```
+"repository": "my/repo"
+
+"repository": "gist:11081aaa281"
+
+"repository": "bitbucket:example/repo"
+
+"repository": "gitlab:another/repo"
+```
+
+### dependencies
+
+Dependencies are specified as an object that maps an Addon name to a version range. The version range is a string which has one or more space-separated descriptors. Dependencies can also be identified with a tarball or GIT URL.
+
+See [semver](https://docs.npmjs.com/misc/semver) and [npm's documentation](https://docs.npmjs.com/files/package.json#dependencies) for more details about specifying version ranges or URL Dependencies.
+
+### conflicts
+
+Same format as `dependencies`, but lists Addons with versions that are incompatible to your Addon and would severely compromise the user's experience. Please avoid writing your Addons in a way that makes this necessary.
+
+### provides
+
+Same format as `dependencies`, except that only explicit versions are allowed. It lists names of other Addons that this Addon can possibly replace. The main use of this is for renamed Addons or library Addons that provide the same API as the original (with possibly enhanced functionality).
