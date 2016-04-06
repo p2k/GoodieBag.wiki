@@ -109,7 +109,7 @@ For GitHub, GitHub gist, Bitbucket, or GitLab repositories you can use this shor
 
 ### dependencies
 
-Dependencies are specified as an object that maps an Addon name to a version range. The version range is a string which has one or more space-separated descriptors. Dependencies can also be identified with a tarball or GIT URL.
+Dependencies are specified as an object that maps an Addon name to a version range. The version range is a string which has one or more space-separated descriptors. Dependencies can also be identified with a zipfile or GIT URL.
 
 See [semver](https://docs.npmjs.com/misc/semver) and [npm's documentation](https://docs.npmjs.com/files/package.json#dependencies) for more details about specifying version ranges or URL Dependencies.
 
