@@ -4,6 +4,10 @@ GoodieBag is the first independent game Addon manager. The way how most of the s
 
 Note that the client software will read the `repo.json` file only from the master branch although Addon specifications and releases can be on different branches depending on the selected channel. It is also required that the repository is a GIT repository.
 
+While releases can possibly be on a different repository or even hosted separately, the Addon specifications have to reside in the same repository in a folder called "specs". This folder must have subfolders with the name of each available Addon. Inside these folders, there must be one specification file for each version of the Addon with the naming scheme `{version}.addon.json` along with an optional `changelog.json`, and any icons and screenshots referenced in these files. See [[addon.json]] about the Addon specification file format.
+
+If you keep the Addon releases in the same repository, you are advised, but not required, to name the folder "releases" and have a subfolder for each Addon similar to the "specs" folder.
+
 ## Fields
 
 ### game
@@ -17,6 +21,10 @@ Required. Specifies the content delivery network URL which is used to retrieve A
 Note that you can use [rawgit.com](https://rawgit.com) if you host your repository on GitHub.
 
 Example: `"cdn": "https://cdn.rawgit.com/ToS-Addons/ToS-Addons/{channel}/releases/{name}/{version}.zip"`
+
+### script
+
+Required. Path to the JavaScript file relative to this file which exports the required functions that are called in order to install, uninstall, update or configure Addons. See [[Repository Script]].
 
 ### homepage
 
