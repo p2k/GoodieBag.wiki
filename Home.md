@@ -1,6 +1,6 @@
 Welcome to the GoodieBag wiki!
 
 * [[Concepts]]
-* [[Repositories]]
 * [[repo.json]]
+* [[Repository Script]]
 * [[addon.json]]
