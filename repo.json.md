@@ -71,3 +71,26 @@ Example:
   }
 ]
 ```
+
+### webhooks
+
+Dictionary of URLs which are invoked on certain user actions. You probably want to limit actions for IP addresses to prevent abuse.
+
+All hooks except `info` offer these placeholders:
+
+* `{name}`: Name of the Addon.
+* `{version}`: Version of the Addon.
+
+#### hook: info
+
+Called to retrieve the number of likes and installs of all Addons. Expects a JSON array with elements of the form:
+
+`{"name": "addon-name", "version": "addon-version", "likes": 456, "installs": 123}`
+
+#### hook: like
+
+Called when the user clicks the "Like" button of an Addon. Expects no reply.
+
+#### hook: install
+
+Called when the user installs an Addon for the first time. Expects no reply.
