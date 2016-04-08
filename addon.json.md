@@ -1,6 +1,8 @@
 ## General
 
-GoodieBag handles all things related to Addons using these JSON Addon specification files. They are modeled after npm's package.json with a few changes.
+GoodieBag handles all things related to Addons using these JSON Addon specification files. They are modeled after npm's package.json with a few changes and additions.
+
+Note that your game Addon repository may introduce additional fields used exclusively in the context of the target game. See your respective repository's documentation for details.
 
 ## Fields
 
@@ -31,6 +33,10 @@ The name of your Addon as it is presented to the user. Will use `name` if not pr
 
 Name of an image file or URL of an image file to be used as the Addon's icon. If not specified, the default category icon for the first category of this Addon is used, if defined by the game repository.
 
+### screenshots
+
+An array of filenames or URLs specifying screenshots of your Addon.
+
 ### description
 
 A text describing what your Addon is about.
@@ -54,6 +60,50 @@ Works like the `license` field of npm's package.json. See [their documentation](
 ### author, contributors
 
 Also see [npm](https://docs.npmjs.com/files/package.json#people-fields-author-contributors).
+
+### config
+
+An array of configuration options for your Addon. These can be edited from within the Addon manager and are meant to be forwarded to the Addon's initialization function in a way specific to the target game.
+
+Possible elements of this array with their format:
+
+#### config: Section
+```
+{"type": "section", "title": "Text"}
+```
+Marks the start of a section in your configuration. The following elements will be grouped in a tab with the given title.
+
+#### config: Info
+```
+{"type": "info", "text": "Text"}
+```
+Displays the given text possibly giving hints or instructions to the user.
+
+#### config: Switch
+```
+{"type": "switch", "name": "identifier", "label": "Text", "default": true}
+```
+Displays a checkbox to the user along with the given label and default value.
+
+#### config: Text
+```
+{"type": "text", "name": "identifier", "label": "Text", "default": ""}
+```
+Displays a textbox to the user along with the given label and default text.
+
+#### config: Number
+```
+{"type": "number", "name": "identifier", "label": "Text", "default": 0}
+```
+Displays a textbox to the user along with the given label and default value. The text that can be entered is limited to numeric values.
+
+#### config: Select
+```
+{"type": "select", "name": "identifier", "label": "Text", "default": "", "options": [
+  {"label": "Text", "value": "value"}
+]}
+```
+Displays a combobox to the user along with the given label and default value. If no default item is given, the combobox will be set to an empty value.
 
 ### files
 
