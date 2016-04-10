@@ -4,15 +4,16 @@ The repository script is responsible for all tasks around Addons. It is loaded a
 
 ## Game information object
 
-An object with the following fields is used in almost all function call:
+An object with the following fields is used in almost any function call:
 
 * `path`: Required. Path where the game is installed.
-* `executable`: Path to the executable of the game along with necessary arguments.
-* `version`: Required. Version of the game itself.
+* `version`: Required. Reflects the script version so you can react to updates of your script.
 * `api`: Required. API version of the game which is compared against all the Addon specifications and possibly generates warnings for the user.
-* `watch`: Array of paths with files that should be watched for changes. If any of the watched files change, this triggers a call to `getGameInformation` and if this call returns a different game information object, a call to `processGameUpdate` is performed as well.
+* `executable`: Optional. Path to the executable of the game along with necessary arguments. If returned, the user can start the game from within the Addon manager.
+* `watch`: Optional. Array of paths with files that should be watched for changes. If any of the watched files change, this triggers a call to `getGameInformation` and if this call returns a different game information object, a call to `processGameUpdate` is performed as well.
+* `updated`: Optional. If this exists and is set to `true` this forces a call to `processGameUpdate` even if any other fields of this object have not changed since the last call to `getGameInformation`. Note that the field will be deleted before this object is saved.
 
-There may be more fields which are specific to the game and can be used by the other functions of the repository script.
+There may be more fields which are specific to the game and can be used by the other functions of the repository script. The game information object is saved by the Addon manager in order to compare it later.
 
 ## Functions
 
@@ -23,7 +24,7 @@ Signature: `getGameInformation(path, callback)`
 Arguments:
 
 * `path`: Path to the game. Note that the path returned to the callback may be different.
-* `callback`: Results callback. Takes two arguments: `(gameinfo, err)` gameinfo `info` is either `null` or a game information object and `err` is the error object describing what went wrong.
+* `callback`: Results callback. Takes two arguments: `(gameinfo, err)` where `gameinfo` is either `null` or a game information object and `err` is the error object describing what went wrong.
 
 This function is called both when the user searches for a game or an existing game is loaded by the Addon manager, either at start up or after an update has been detected. It should try its best to detect the game properly and should not accept just any path.
 
